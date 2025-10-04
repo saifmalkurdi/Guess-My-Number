@@ -1,0 +1,305 @@
+.app {
+  width: min(980px, 96vw);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.01)
+  );
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow-2);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.035);
+  transform: translateY(0);
+  transition: transform 320ms cubic-bezier(0.2, 0.9, 0.2, 1), box-shadow 250ms;
+}
+
+.app.won {
+  background: linear-gradient(
+    180deg,
+    rgba(124, 58, 237, 0.15),
+    rgba(6, 182, 212, 0.06)
+  );
+  box-shadow: 0 18px 60px rgba(12, 10, 35, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.02);
+  animation: glow 1.5s ease-in-out 1;
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  justify-content: space-between;
+  padding: 0.6rem 0.65rem;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 1.35rem;
+  letter-spacing: -0.01em;
+  font-weight: 800;
+  color: var(--white);
+}
+
+.between {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-left: 0.5rem;
+  opacity: 0.95;
+}
+
+/* Number bubble */
+.number {
+  min-width: 5.2rem;
+  height: 5.2rem;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 1.5rem;
+  border-radius: 12px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.03),
+    rgba(255, 255, 255, 0.01)
+  );
+  color: var(--muted);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  box-shadow: 0 8px 30px rgba(2, 6, 23, 0.6),
+    inset 0 -8px 40px rgba(255, 255, 255, 0.02);
+  transition: transform 320ms cubic-bezier(0.2, 0.9, 0.2, 1), color 180ms,
+    background 220ms;
+}
+
+/* When won — reveal style */
+.app.won .number {
+  transform: scale(1.06) rotate(-2deg);
+  color: var(--white);
+  background: linear-gradient(
+    90deg,
+    rgba(124, 58, 237, 0.18),
+    rgba(6, 182, 212, 0.12)
+  );
+  box-shadow: 0 16px 48px rgba(124, 58, 237, 0.16);
+  animation: pop 420ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+/* Layout for main area */
+.main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1rem;
+  align-items: start;
+  padding: 0.25rem 0.5rem 1rem;
+}
+
+/* Left panel (input) */
+.left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-radius: 12px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.01),
+    rgba(255, 255, 255, 0)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+/* Input */
+.guess {
+  font-size: 1.1rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  width: 100%;
+  max-width: 220px;
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  outline: none;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.4);
+  transition: transform 120ms ease, box-shadow 150ms ease;
+}
+
+/* Input focus */
+.guess:focus {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(6, 182, 212, 0.08);
+  border-color: rgba(6, 182, 212, 0.25);
+}
+
+/* Controls row */
+.left .btn.primary {
+  width: max-content;
+  margin-top: 0.3rem;
+  letter-spacing: 0.01em;
+}
+
+/* Right panel (message + scores) */
+.right {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1rem;
+  border-radius: 12px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.01),
+    rgba(255, 255, 255, 0)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+/* Message */
+.message {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--white);
+  margin: 0;
+  min-height: 1.2em;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: color 200ms, transform 240ms;
+}
+
+/* brief animation when message changes */
+.message[data-animate="true"] {
+  animation: messagePulse 520ms ease;
+}
+
+/* Score list */
+.scores {
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.98rem;
+  color: var(--muted);
+  margin-top: 0.3rem;
+}
+
+.scores .score,
+.scores .highscore {
+  font-weight: 800;
+  color: var(--white);
+  padding: 0 0.25rem;
+  display: inline-block;
+  min-width: 2.4rem;
+  text-align: center;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.55);
+  padding: 0.6rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.02);
+  margin-top: 0.4rem;
+}
+
+/* Small screens */
+@media (max-width: 820px) {
+  .main {
+    grid-template-columns: 1fr;
+  }
+  .number {
+    min-width: 4.4rem;
+    height: 4.4rem;
+    font-size: 1.15rem;
+  }
+  .header {
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .header h1 {
+    font-size: 1.1rem;
+  }
+}
+
+/* Animations */
+@keyframes pop {
+  0% {
+    transform: scale(0.8) rotate(-6deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.08) rotate(2deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.06) rotate(-2deg);
+  }
+}
+
+@keyframes glow {
+  0% {
+    box-shadow: 0 6px 20px rgba(2, 6, 23, 0.6);
+  }
+  50% {
+    box-shadow: 0 28px 90px rgba(124, 58, 237, 0.28);
+    transform: translateY(-6px);
+  }
+  100% {
+    box-shadow: 0 18px 60px rgba(12, 10, 35, 0.7);
+    transform: translateY(0);
+  }
+}
+
+@keyframes messagePulse {
+  0% {
+    transform: translateY(-6px);
+    opacity: 0;
+  }
+  40% {
+    transform: translateY(4px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* subtle hover pop for the number when not won */
+.number:hover {
+  transform: translateY(-4px) scale(1.02);
+}
+
+/* Shake animation for wrong guess when score reduces to emphasize feedback */
+.shake {
+  animation: shakeX 420ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+@keyframes shakeX {
+  10%,
+  90% {
+    transform: translateX(-1px);
+  }
+  20%,
+  80% {
+    transform: translateX(6px);
+  }
+  30%,
+  50%,
+  70% {
+    transform: translateX(-6px);
+  }
+  40%,
+  60% {
+    transform: translateX(3px);
+  }
+}
+
+/* Visual status helpers */
+.message--success {
+  color: var(--success);
+}
+.message--error {
+  color: var(--danger);
+}
