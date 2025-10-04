@@ -2,6 +2,10 @@
 
 A modern rebuild of the classic **Guess My Number** game using React and Vite. The game logic follows the original: guess a number between 1 and 20; score decreases on wrong guesses; try to beat your highscore.
 
+## The Apllication URL
+
+https://guess-my-number-henna-two.vercel.app/
+
 ## Features
 
 - Responsive, modern UI
